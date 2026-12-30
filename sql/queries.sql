@@ -105,3 +105,17 @@ FROM courses c
 LEFT JOIN enrollments e ON e.course_id = c.id
 GROUP BY c.id, c.titre
 ORDER BY nb_inscrits DESC, progression_moyenne DESC;
+
+-- =========================================================
+-- Etape 10 de students count
+-- =========================================================
+-- Étape 10 : comparer la colonne stockée c.inscrits avec le vrai nombre d'inscriptions
+SELECT c.id,
+       c.titre,
+       c.inscrits AS stocke,
+       COUNT(e.id) AS reel,
+       (c.inscrits - COUNT(e.id)) AS ecart
+FROM courses c
+LEFT JOIN enrollments e ON e.course_id = c.id
+GROUP BY c.id, c.titre, c.inscrits
+ORDER BY ecart DESC;
